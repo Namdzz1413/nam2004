@@ -1,0 +1,71 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Them Sach Moi
+
+actor "Nhan vien" as NV
+participant "PanelQuanLySach" as UI
+participant "SachDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Nhan nut "Them"
+activate UI
+UI -> UI : 2. Xoa form, cho nhap moi
+
+NV -> UI : 3. Nhap thong tin sach\n(tieu de, tac gia, NXB, nam, the loai, so luong)
+
+NV -> UI : 4. Nhan nut "Luu"
+
+UI -> UI : 5. Kiem tra cac truong bat buoc
+
+UI -> DAO : 6. Kiem tra sach trung lap
+activate DAO
+DAO -> DB : 7. Truy van tim sach trung
+activate DB
+DB --> DAO : 8. Khong tim thay sach trung
+deactivate DB
+DAO --> UI : 9. Khong co trung lap
+deactivate DAO
+
+UI -> DAO : 10. Them sach moi
+activate DAO
+DAO -> DB : 11. Luu thong tin sach vao CSDL
+activate DB
+DB --> DAO : 12. Cap phat ma sach moi
+deactivate DB
+
+DAO -> DB : 13. Ghi nhan lich su nhap sach
+activate DB
+DB --> DAO : 14. Luu lich su thanh cong
+deactivate DB
+
+DAO --> UI : 15. Them sach thanh cong
+deactivate DAO
+
+UI -> UI : 16. Lam moi danh sach sach tren bang
+
+UI --> NV : 17. Hien thi: "Them sach moi thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 5: Thieu truong -> hien thi loi, dung lai
+  - Buoc 8: Co trung lap -> hoi co muon nhap them so luong?
+  - Co trung nhe (cung ten+tac gia) -> canh bao, van cho them moi
+end note
+
+@enduml

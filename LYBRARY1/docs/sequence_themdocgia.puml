@@ -1,0 +1,69 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Them Doc Gia
+
+actor "Nhan vien" as NV
+participant "PanelQuanLyDocGia" as UI
+participant "DocGiaDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Nhan nut "Them"
+activate UI
+
+UI -> UI : 2. Xoa form, cho nhap moi
+
+NV -> UI : 3. Nhap thong tin doc gia\n(ho ten, ngay sinh, dien thoai, email)
+
+NV -> UI : 4. Nhan nut "Luu"
+
+UI -> UI : 5. Kiem tra ho ten\n(khong duoc de trong)
+
+UI -> DAO : 6. Kiem tra so dien thoai da ton tai
+activate DAO
+DAO -> DB : 7. Truy van so dien thoai trong CSDL
+activate DB
+DB --> DAO : 8. So dien thoai chua duoc su dung
+deactivate DB
+DAO --> UI : 9. Hop le, cho phep them moi
+deactivate DAO
+
+UI -> DAO : 10. them(docGia)
+activate DAO
+
+DAO -> DB : 11. Luu thong tin doc gia vao CSDL
+activate DB
+
+DB --> DAO : 12. Cap phat ma doc gia moi
+deactivate DB
+
+DAO --> UI : 13. Hoan tat
+deactivate DAO
+
+UI -> UI : 14. Lam moi danh sach doc gia tren bang
+
+UI --> NV : 15. Hien thi: "Them doc gia thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 5: De trong ho ten -> "Ho ten khong duoc de trong"
+  - Buoc 8: So dien thoai da ton tai -> "So dien thoai nay da duoc dang ky"
+  - Buoc 8: Email da ton tai -> "Email nay da duoc dang ky"
+end note
+
+@enduml

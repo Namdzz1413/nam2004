@@ -1,0 +1,41 @@
+@startuml
+skinparam dpi 300
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+
+Title Sơ đồ Kiến trúc Phần mềm (MVC Đơn giản)
+
+' Cấu hình hình dáng component đơn giản, không rườm rà
+skinparam component {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    ArrowThickness 1.5
+}
+skinparam database {
+    BackgroundColor white
+    BorderColor black
+}
+
+actor "Người dùng" as User
+
+component "[VIEW]\n(package: view)" as View
+component "[CONTROLLER]\n(package: dao)" as Controller
+component "[MODEL]\n(package: model)" as Model
+database "SQL Server" as DB
+
+' Sắp xếp chiều dọc và ngang gọn gàng
+User -right-> View : "1. Tương tác"
+View -right-> Controller : "2. Gửi yêu cầu"
+Controller -down-> Model : "3. Khởi tạo/Gọi Model"
+Controller -right-> DB : "4. Truy vấn CSDL"
+
+DB -left-> Controller : "5. Trả kết quả"
+Controller -up-> View : "6. Trả về List<Model>"
+Model .left.> View : "Gói dữ liệu hiển thị\ntrên JTable"
+
+' Căn chỉnh vị trí các khối thành vòng tròn hẹp
+View -[hidden]down-> Model
+@enduml

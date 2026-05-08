@@ -1,0 +1,59 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Dang Nhap
+
+actor "Nguoi dung" as NV
+participant "GiaoDienDangNhap" as UI
+participant "TrinhBaoMat" as BM
+participant "NguoiDungDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Nhap ten dang nhap va mat khau
+
+NV -> UI : 2. Nhan nut "Dang Nhap"
+activate UI
+
+UI -> BM : 3. Bam mat khau SHA-256
+activate BM
+BM --> UI : 4. Tra ve chuoi hash
+deactivate BM
+
+UI -> DAO : 5. checkLogin(username, hashPassword)
+activate DAO
+DAO -> DB : 6. Truy van NguoiDung\ntheo ten dang nhap va mat khau da bam
+activate DB
+DB --> DAO : 7. Tra ve ban ghi (record)
+deactivate DB
+DAO --> UI : 8. Doi tuong NguoiDung
+deactivate DAO
+
+UI -> UI : 9. Kiem tra vai tro\n(ADMIN / LIBRARIAN)
+
+UI -> UI : 10. Mo GiaoDienChinh,\nap dung phan quyen theo vai tro
+
+UI --> NV : 11. Hien thi giao dien chinh
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: De trong truong -> canh bao "Vui long dien day du thong tin"
+  - Buoc 7: Khong tim thay -> hien thi "Sai ten dang nhap hoac mat khau"
+  - Mat ket noi SQL Server -> hien thi hop thoai loi ket noi CSDL
+end note
+
+@enduml

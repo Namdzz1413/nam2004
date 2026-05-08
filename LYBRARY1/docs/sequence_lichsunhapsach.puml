@@ -1,0 +1,70 @@
+@startuml
+
+skinparam dpi 300
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam sequenceArrowThickness 1.5
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Tim Kiem Lich Su Nhap Sach
+
+actor "Nhan vien" as NV
+participant "PanelQuanLySach\n[Tab Lich Su Nhap Sach]" as UI
+participant "SachDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chuyen sang tab\n"Lich Su Nhap Sach"
+activate UI
+
+UI -> DAO : 2. getAllLichSuNhap()
+activate DAO
+DAO -> DB : 3. Truy van toan bo lich su nhap sach\n(sap xep theo thoi_gian_nhap giam dan)
+activate DB
+DB --> DAO : 4. Tra ve danh sach LichSuNhapSach
+deactivate DB
+DAO --> UI : 5. List<LichSuNhapSach>
+deactivate DAO
+
+UI -> UI : 6. Hien thi toan bo lich su len bang\n(Thoi gian | Ten sach | Tac gia |\nNha XB | Nam XB | The loai | SL nhap)
+
+UI --> NV : 7. Bang lich su nhap sach day du
+
+NV -> UI : 8. Nhap tu khoa vao o tim kiem\n(ten sach hoac ten tac gia)
+
+UI -> UI : 9. Loc phia client (Java):\nkiem tra tieu de / tac gia\nchua tu khoa (khong phan biet hoa/thuong)
+
+UI --> NV : 10. Bang cap nhat ket qua loc theo tu khoa
+
+NV -> UI : 11. Chon ngay nhap tren\nbO chon ngay (JDateChooser)
+
+UI -> UI : 12. Loc them phia client:\nkiem tra thoi_gian_nhap\nkhop voi ngay duoc chon
+
+UI --> NV : 13. Bang chi hien cac ban ghi\nkhop ca tu khoa lan ngay nhap
+
+NV -> UI : 14. Nhan nut "Bo Loc"
+
+UI -> UI : 15. Xoa tu khoa va ngay loc\nGoi lai getAllLichSuNhap()
+UI --> NV : 16. Hien thi lai toan bo lich su
+
+deactivate UI
+
+note over UI, DB
+  Dac diem quan trong:
+  - Loc duoc thuc hien phia CLIENT (Java), khong gui them SQL WHERE
+  - getAllLichSuNhap() tai 1 lan duy nhat, Java tu loc theo:
+      + Keyword: tieu_de HOAC tac_gia chua tu khoa
+      + Ngay: thoi_gian_nhap khop ngay duoc chon
+  - Ca hai bo loc ket hop voi nhau (AND)
+  - Thay doi tu khoa hoac ngay -> cap nhat bang ngay lap tuc (real-time)
+end note
+
+@enduml

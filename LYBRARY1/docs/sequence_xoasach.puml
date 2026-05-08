@@ -1,0 +1,62 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Xoa Sach
+
+actor "Nhan vien" as NV
+participant "PanelQuanLySach" as UI
+participant "SachDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon sach can xoa tren bang
+
+NV -> UI : 2. Nhan nut "Xoa"
+activate UI
+
+UI --> NV : 3. Hien thi hop thoai xac nhan:\n"Ban co chac chan muon xoa sach nay?"
+
+NV -> UI : 4. Chon "Yes" (xac nhan xoa)
+
+UI -> DAO : 5. xoa(sachId)
+activate DAO
+
+DAO -> DB : 6. Kiem tra rang buoc khoa ngoai\n(sach co dang duoc muon khong?)
+activate DB
+DB --> DAO : 7. Rang buoc OK, cho phep xoa
+deactivate DB
+
+DAO -> DB : 8. Xoa sach khoi CSDL
+activate DB
+DB --> DAO : 9. Xoa thanh cong
+deactivate DB
+
+DAO --> UI : 10. Hoan tat
+deactivate DAO
+
+UI -> UI : 11. Lam moi danh sach sach tren bang
+
+UI --> NV : 12. Hien thi: "Xoa sach thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: Chua chon sach -> "Vui long chon mot cuon sach de xoa"
+  - Buoc 4: Chon "No" -> huy, khong thay doi gi
+  - Buoc 7: Sach dang co phieu muon "DANG MUON"\n    -> Loi rang buoc FK -> "Khong the xoa sach dang duoc muon"
+end note
+
+@enduml

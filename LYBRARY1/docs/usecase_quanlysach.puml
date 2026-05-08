@@ -1,0 +1,59 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+  FontStyle Bold
+}
+skinparam actor {
+  BorderColor Black
+  FontStyle Bold
+}
+skinparam ArrowColor Black
+
+left to right direction
+
+actor "Admin" as A1
+actor "Thu thu" as A2
+
+rectangle "Quan ly Sach" {
+  (Xem danh sach sach)      as UC1
+  (Tim kiem sach)           as UC2
+  (Them sach moi)           as UC3
+  (Sua thong tin sach)      as UC4
+  (Xoa sach)                as UC5
+  (Xem lich su nhap sach)   as UC6
+  (Kiem tra trung lap)      as UC7
+  (Ghi lich su nhap)        as UC8
+  (Kiem tra rang buoc xoa)  as UC9
+}
+
+A1 --> UC1
+A1 --> UC2
+A1 --> UC3
+A1 --> UC4
+A1 --> UC5
+A1 --> UC6
+
+A2 --> UC1
+A2 --> UC2
+A2 --> UC3
+A2 --> UC4
+A2 --> UC5
+A2 --> UC6
+
+UC3 .> UC7 : include
+UC3 .> UC8 : include
+UC4 .> UC8 : extend
+UC5 .> UC9 : include
+
+@enduml

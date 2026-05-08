@@ -1,0 +1,69 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Danh Sach Sach Qua Han
+
+actor "Nhan vien" as NV
+participant "PanelThongKe" as UI
+participant "PhieuMuonDAO" as DAO
+participant "ChartHelper" as CH
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon menu "Thong Ke & Bao Cao"
+activate UI
+
+UI -> UI : 2. Hien thi 5 nut bao cao
+
+NV -> UI : 3. Nhan nut "Danh Sach Sach Qua Han"
+
+UI -> DAO : 4. thongKeSachQuaHan()
+activate DAO
+
+DAO -> DB : 5. Truy van cac phieu muon\nco trang_thai = "DANG MUON"\nva ngay_hen_tra < ngay_hom_nay
+activate DB
+
+DB --> DAO : 6. Tra ve danh sach qua han:\n(tieu_de, ho_ten_doc_gia,\nngay_muon, ngay_hen_tra, so_ngay_tre)
+deactivate DB
+
+DAO --> UI : 7. List<Map> ket qua
+deactivate DAO
+
+UI -> UI : 8. Dien du lieu vao bang:\nTen Sach | Doc Gia Muon |\nNgay Muon | Ngay Hen Tra | So Ngay Tre
+
+UI --> NV : 9. Hien thi danh sach sach qua han
+
+NV -> UI : 10. Nhan nut "Xem Bieu Do"
+
+UI -> CH : 11. createPieChart(dataset,\n"Phan Bo Sach Qua Han theo So Ngay Tre")
+activate CH
+CH --> UI : 12. Tra ve ChartPanel (bieu do tron)
+deactivate CH
+
+UI --> NV : 13. Hien thi bieu do tron
+
+NV -> UI : 14. Nhan nut "Xem Bang"
+UI --> NV : 15. Quay lai hien thi bang
+
+deactivate UI
+
+note over UI, DB
+  So ngay tre = DATEDIFF(ngay, ngay_hen_tra, GETDATE())
+  Chi hien sach co trang_thai "DANG MUON" va da tre han
+  Bieu do tron the hien ti le so ngay tre theo tung cuon sach
+  Luong phu: Khong co sach qua han -> bang hien thi rong
+end note
+
+@enduml

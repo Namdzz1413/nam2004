@@ -1,0 +1,62 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Sua The Loai
+
+actor "Nhan vien" as NV
+participant "PanelQuanLyTheLoai" as UI
+participant "TheLoaiDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon the loai can sua tren bang
+
+NV -> UI : 2. Nhan nut "Sua"
+activate UI
+
+UI -> UI : 3. Dien san ten the loai hien tai\nvao o nhap
+
+NV -> UI : 4. Chinh sua ten the loai
+
+NV -> UI : 5. Nhan nut "Luu"
+
+UI -> UI : 6. Kiem tra ten the loai\n(khong duoc de trong)
+
+UI -> DAO : 7. sua(theLoai)
+activate DAO
+
+DAO -> DB : 8. Cap nhat ten the loai trong CSDL
+activate DB
+
+DB --> DAO : 9. Cap nhat thanh cong
+deactivate DB
+
+DAO --> UI : 10. Hoan tat
+deactivate DAO
+
+UI -> UI : 11. Lam moi danh sach the loai tren bang
+
+UI --> NV : 12. Hien thi: "Cap nhat the loai thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: Chua chon the loai -> "Vui long chon mot the loai de sua"
+  - Buoc 6: De trong ten -> "Ten the loai khong duoc de trong"
+  - Buoc 5: Nhan "Huy" -> khong luu, giu nguyen du lieu cu
+end note
+
+@enduml

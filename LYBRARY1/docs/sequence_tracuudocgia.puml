@@ -1,0 +1,56 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Tra Cuu Doc Gia
+
+actor "Nhan vien" as NV
+participant "PanelQuanLyDocGia" as UI
+participant "DocGiaDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Nhap tu khoa vao o tim kiem\n(ho ten hoac so dien thoai)
+
+NV -> UI : 2. Nhan nut "Tim"
+activate UI
+
+UI -> UI : 3. Lay tu khoa tu o nhap,\nchuan hoa (trim)
+
+UI -> DAO : 4. timKiem(keyword)
+activate DAO
+
+DAO -> DB : 5. Truy van doc gia theo tu khoa\n(tim trong ho ten, so dien thoai)
+activate DB
+
+DB --> DAO : 6. Tra ve danh sach doc gia khop
+deactivate DB
+
+DAO --> UI : 7. List<DocGia> ket qua
+deactivate DAO
+
+UI -> UI : 8. Hien thi danh sach ket qua len bang
+
+UI --> NV : 9. Thong bao: "Tim thay X ket qua"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: De trong o tim kiem -> "Vui long nhap tu khoa tim kiem"
+  - Buoc 6: Khong co doc gia khop -> "Khong tim thay doc gia nao khop voi tu khoa"
+  - Nhan vien co the nhan "Hien Tat Ca" de xem lai toan bo danh sach
+end note
+
+@enduml

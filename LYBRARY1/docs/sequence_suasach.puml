@@ -1,0 +1,68 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Sua Sach
+
+actor "Nhan vien" as NV
+participant "PanelQuanLySach" as UI
+participant "SachDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon sach can sua tren bang
+
+NV -> UI : 2. Nhan nut "Sua"
+activate UI
+
+UI -> UI : 3. Dien san thong tin sach hien tai\nvao form (tieu de, tac gia, NXB, nam, the loai, so luong)
+
+NV -> UI : 4. Chinh sua cac truong thong tin
+
+NV -> UI : 5. Nhan nut "Luu"
+
+UI -> UI : 6. Kiem tra cac truong bat buoc
+
+UI -> UI : 7. Tinh delta so luong\n(so luong moi - so luong cu)
+
+UI -> DAO : 8. sua(sach)
+activate DAO
+
+DAO -> DB : 9. Cap nhat thong tin sach
+activate DB
+DB --> DAO : 10. Cap nhat thanh cong
+deactivate DB
+
+DAO -> DB : 11. Ghi nhan lich su nhap sach\n(chi ghi khi so luong moi > so luong cu)
+activate DB
+DB --> DAO : 12. Luu lich su thanh cong
+deactivate DB
+
+DAO --> UI : 13. Hoan tat
+deactivate DAO
+
+UI -> UI : 14. Lam moi danh sach sach tren bang
+
+UI --> NV : 15. Hien thi: "Cap nhat sach thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: Chua chon sach -> "Vui long chon mot cuon sach trong bang de sua"
+  - Buoc 6: Thieu truong / Sai dinh dang -> hien thi loi tuong ung
+  - Buoc 11: Chi INSERT LichSuNhapSach neu delta > 0\n  (so luong giam hoac giu nguyen: khong ghi lich su)
+end note
+
+@enduml

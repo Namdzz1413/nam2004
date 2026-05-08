@@ -1,0 +1,74 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Tra Sach
+
+actor "Nhan vien" as NV
+participant "PanelQuanLyMuonTra" as UI
+participant "PhieuMuonDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon phieu muon can xu ly\ntren danh sach dang muon
+
+NV -> UI : 2. Nhan nut "Thuc Hien Tra Sach"
+activate UI
+
+UI -> UI : 3. Lay thong tin phieu muon\nva kiem tra trang thai
+
+UI -> UI : 4. Tinh so ngay tre (neu qua han)\nva tong so quyen (Sigma so_luong_muon)
+
+UI -> UI : 5. Tinh tien phat:\ntienPhat = so_ngay_tre x tong_so_quyen x 2000d\n(= 0 neu tra dung han)
+
+UI --> NV : 6. Hien thi hop thoai xac nhan\n(co hien thi tien phat neu qua han)
+
+NV -> UI : 7. Chon "Yes" (dong y tra sach)
+
+UI -> DAO : 8. traSach(phieuMuonId, tienPhat)
+activate DAO
+
+DAO -> DB : 9. [BEGIN TRANSACTION]\nCap nhat phieu muon:\ntrang_thai = "DA TRA"\nngay_tra_thuc_te = hom nay\ntien_phat = gia tri tinh duoc
+activate DB
+DB --> DAO : 10. Cap nhat thanh cong
+deactivate DB
+
+DAO -> DB : 11. Tang lai ton kho tung sach\n(so_luong = so_luong + so_luong_muon)
+activate DB
+DB --> DAO : 12. Cap nhat ton kho thanh cong
+deactivate DB
+
+DAO -> DB : 13. [COMMIT]
+activate DB
+DB --> DAO : 14. Giao dich hoan tat
+deactivate DB
+
+DAO --> UI : 15. Hoan tat
+deactivate DAO
+
+UI -> UI : 16. Lam moi danh sach phieu muon\nva danh sach sach san co
+
+UI --> NV : 17. Hien thi: "Tra sach thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: Chua chon phieu -> "Vui long chon mot phieu muon de tra sach"
+  - Buoc 3: Phieu da o trang thai "DA TRA" -> "Phieu nay da duoc tra sach tu truoc!"
+  - Buoc 7: Chon "No" -> huy, khong thay doi gi
+  - Buoc 13: Loi SQL -> ROLLBACK, trang thai phieu va ton kho khong thay doi
+end note
+
+@enduml

@@ -1,0 +1,101 @@
+@startuml
+
+skinparam dpi 300
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam Linetype ortho
+
+' An bieu tuong (C) cua class
+hide circle
+
+' Tu dinh nghia mau den trang thay vi dung skinparam monochrome (vi hay bi loi an chu)
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    FontColor black
+    AttributeFontColor black
+}
+
+' ===== DINH NGHIA CAC BANG =====
+
+entity "THELOAI" as TheLoai {
+  * **the_loai_id** : INT <<PK>>
+  --
+  * ten_the_loai : VARCHAR(100)
+}
+
+entity "SACH" as Sach {
+  * **sach_id** : INT <<PK>>
+  --
+  * tieu_de : VARCHAR(200)
+    tac_gia : VARCHAR(150)
+    nha_xuat_ban : VARCHAR(150)
+    nam_xuat_ban : INT
+  * so_luong : INT
+    the_loai_id : INT <<FK>>
+    ngay_nhap : DATETIME
+}
+
+entity "DOCGIA" as DocGia {
+  * **doc_gia_id** : INT <<PK>>
+  --
+  * ho_ten : VARCHAR(150)
+    ngay_sinh : DATE
+    dien_thoai : VARCHAR(20)
+    email : VARCHAR(100)
+}
+
+entity "PHIEUMUON" as PhieuMuon {
+  * **phieu_muon_id** : INT <<PK>>
+  --
+  * doc_gia_id : INT <<FK>>
+  * ngay_muon : DATE
+  * ngay_hen_tra : DATE
+    ngay_tra_thuc_te : DATE
+  * trang_thai : VARCHAR(20)
+    tien_phat : INT
+}
+
+entity "CHITIETPHIEUMUON" as ChiTiet {
+  * **chi_tiet_id** : INT <<PK>>
+  --
+  * phieu_muon_id : INT <<FK>>
+  * sach_id : INT <<FK>>
+  * so_luong_muon : INT
+}
+
+entity "LICHSUNHAPSACH" as LichSu {
+  * **lich_su_id** : INT <<PK>>
+  --
+  * sach_id : INT <<FK>>
+    thoi_gian_nhap : DATETIME
+  * so_luong_nhap : INT
+}
+
+entity "NGUOIDUNG" as NguoiDung {
+  * **user_id** : INT <<PK>>
+  --
+  * ten_nguoi_dung : VARCHAR(50) <<UNIQUE>>
+  * mat_khau : VARCHAR(256)
+  * vai_tro : VARCHAR(20)
+}
+
+' ===== THIET LAP MOI QUAN HE (RELATIONSHIPS) =====
+
+TheLoai ||--o{ Sach : "co"
+DocGia ||-right-o{ PhieuMuon : "muon"
+PhieuMuon ||-down-|{ ChiTiet : "chua"
+Sach ||--o{ ChiTiet : "trong"
+Sach ||-right-o{ LichSu : "ghi nhan"
+
+' ===== CHINH LAI LAYOUT CHO DONG BO VOI ANH =====
+
+' Giu TheLoai va DocGia tren cung cot doc
+TheLoai -[hidden]down-> DocGia 
+
+' NguoiDung dung doc lap o duoi cung
+DocGia -[hidden]down-> NguoiDung
+ChiTiet -[hidden]down-> NguoiDung
+
+@enduml

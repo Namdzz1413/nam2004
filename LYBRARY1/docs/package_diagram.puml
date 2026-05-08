@@ -1,0 +1,84 @@
+@startuml
+
+' Cau hinh do net cao, kieu den trang
+skinparam dpi 300
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+
+' Cau hinh hinh thuc cho package
+skinparam package {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    FontSize 15
+    FontStyle bold
+}
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+' ========================================
+' DINH NGHIA CAU TRUC PACKAGE
+' ========================================
+
+package "doan.qlthuvien" {
+    
+    class "App (Main Entry)" as App
+    
+    package "model" {
+        class Sach
+        class DocGia
+        class PhieuMuon
+        class ChiTietPhieuMuon
+        class TheLoai
+        class NguoiDung
+        class LichSuNhapSach
+    }
+    
+    package "dao" {
+        class SachDAO
+        class DocGiaDAO
+        class PhieuMuonDAO
+        class TheLoaiDAO
+        class NguoiDungDAO
+    }
+    
+    package "view" {
+        class GiaoDienDangNhap
+        class GiaoDienChinh
+        class PanelTrangChu
+        class PanelQuanLySach
+        class PanelQuanLyDocGia
+        class PanelQuanLyMuonTra
+        class PanelQuanLyTheLoai
+        class PanelQuanLyNguoiDung
+        class PanelThongKe
+    }
+    
+    package "util" {
+        class TrinhKetNoiCSDL
+        class TrinhBaoMat
+        class UIHelper
+        class ChartHelper
+        class ImageHelper
+    }
+}
+
+' ========================================
+' DINH NGHIA LIEN KET (DEPENDENCIES)
+' ========================================
+
+App ..> view : <<khoi dau>>
+
+view ..> dao : <<goi truy van>>
+view ..> util : <<su dung tien ich>>
+view ..> model : <<hien thi du lieu>>
+
+dao ..> model : <<thao tac thuc the>>
+dao ..> util : <<ket noi DB>>
+
+@enduml

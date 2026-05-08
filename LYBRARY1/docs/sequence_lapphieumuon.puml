@@ -1,0 +1,75 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Lap Phieu Muon
+
+actor "Nhan vien" as NV
+participant "PanelQuanLyMuonTra" as UI
+participant "PhieuMuonDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon doc gia tu danh sach
+
+NV -> UI : 2. Chon sach can muon tu danh sach sach san co\n(them vao gio, co the chon nhieu sach)
+
+NV -> UI : 3. Dat ngay hen tra
+
+NV -> UI : 4. Nhan nut "Tao Phieu Muon"
+activate UI
+
+UI -> UI : 5. Kiem tra dieu kien:\n- Da chon doc gia\n- Gio hang co it nhat 1 sach\n- Ngay hen tra hop le
+
+UI -> DAO : 6. themPhieuMuon(phieuMuon)
+activate DAO
+
+DAO -> DB : 7. [BEGIN TRANSACTION]\nTao phieu muon moi\n(trang_thai = "DANG MUON")
+activate DB
+DB --> DAO : 8. Cap phat ma phieu muon moi
+deactivate DB
+
+DAO -> DB : 9. Luu chi tiet tung sach\nvao ChiTietPhieuMuon
+activate DB
+DB --> DAO : 10. Luu chi tiet thanh cong
+deactivate DB
+
+DAO -> DB : 11. Giam ton kho tung sach\n(so_luong = so_luong - so_luong_muon)
+activate DB
+DB --> DAO : 12. Cap nhat ton kho thanh cong
+deactivate DB
+
+DAO -> DB : 13. [COMMIT]
+activate DB
+DB --> DAO : 14. Giao dich hoan tat
+deactivate DB
+
+DAO --> UI : 15. Hoan tat
+deactivate DAO
+
+UI -> UI : 16. Lam moi danh sach phieu muon\nva danh sach sach san co
+
+UI --> NV : 17. Hien thi: "Tao phieu muon thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 5: Chua chon doc gia -> "Vui long chon doc gia"
+  - Buoc 5: Gio hang trong -> "Vui long chon it nhat 1 cuon sach"
+  - Buoc 5: Sach het hang (so_luong = 0) -> khong cho them vao gio
+  - Buoc 13: Loi SQL -> ROLLBACK, du lieu khong thay doi
+end note
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam node {
+  BackgroundColor White
+  BorderColor Black
+  BorderThickness 1.5
+  FontStyle Bold
+}
+skinparam component {
+  BackgroundColor White
+  BorderColor Black
+  FontStyle Bold
+}
+skinparam database {
+  BackgroundColor White
+  BorderColor Black
+  FontStyle Bold
+}
+skinparam ArrowColor Black
+
+node "May tinh Thu vien\n(Windows 10/11)" as PC
+
+node "JVM - OpenJDK 17 LTS" as JVM {
+  component [View - Swing UI]  as VIEW
+  component [DAO - JDBC]       as DAO
+  component [Model - Entity]   as MODEL
+  component [Util - SHA256]    as UTIL
+}
+
+node "SQL Server 2019 Express" as SQLSV {
+  database "DuAn_QuanLyThuVien" as DB
+}
+
+PC    --> JVM   : runs
+PC    --> SQLSV : runs
+JVM   --> SQLSV : JDBC TCP 1433
+
+@enduml

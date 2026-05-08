@@ -1,0 +1,66 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Them Nguoi Dung
+
+actor "Admin" as AD
+participant "PanelQuanLyNguoiDung" as UI
+participant "TrinhBaoMat" as BM
+participant "NguoiDungDAO" as DAO
+database "SQL Server" as DB
+
+AD -> UI : 1. Nhan nut "Them"
+activate UI
+
+UI -> UI : 2. Xoa form, cho nhap moi
+
+AD -> UI : 3. Nhap ten dang nhap, mat khau\nva chon vai tro (ADMIN / LIBRARIAN)
+
+AD -> UI : 4. Nhan nut "Luu"
+
+UI -> UI : 5. Kiem tra cac truong bat buoc\n(ten dang nhap, mat khau khong de trong)
+
+UI -> BM : 6. hashPassword(matKhau)
+activate BM
+BM --> UI : 7. Tra ve chuoi mat khau da bam SHA-256
+deactivate BM
+
+UI -> DAO : 8. them(nguoiDung)
+activate DAO
+
+DAO -> DB : 9. Luu tai khoan vao CSDL\n(ten_nguoi_dung phai la duy nhat)
+activate DB
+
+DB --> DAO : 10. Cap phat ma nguoi dung moi
+deactivate DB
+
+DAO --> UI : 11. Hoan tat
+deactivate DAO
+
+UI -> UI : 12. Lam moi danh sach nguoi dung tren bang
+
+UI --> AD : 13. Hien thi: "Them nguoi dung thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 5: De trong ten / mat khau -> hien thi loi tuong ung
+  - Buoc 9: Ten dang nhap da ton tai (UNIQUE)\n    -> "Ten dang nhap nay da duoc su dung"
+  - Chi Admin moi co quyen truy cap chuc nang nay
+end note
+
+@enduml

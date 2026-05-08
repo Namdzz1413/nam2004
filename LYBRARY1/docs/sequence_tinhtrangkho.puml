@@ -1,0 +1,67 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Tinh Trang Kho Sach
+
+actor "Nhan vien" as NV
+participant "PanelThongKe" as UI
+participant "SachDAO" as DAO
+participant "ChartHelper" as CH
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon menu "Thong Ke & Bao Cao"
+activate UI
+
+UI -> UI : 2. Hien thi 5 nut bao cao
+
+NV -> UI : 3. Nhan nut "Tinh Trang Kho Sach"
+
+UI -> DAO : 4. thongKeTinhTrangKho()
+activate DAO
+
+DAO -> DB : 5. Truy van tong hop tinh trang kho
+activate DB
+
+DB --> DAO : 6. Tra ve cac chi so:\ntong_dau_sach, tong_so_luong,\nso_dang_muon, so_con_lai, ty_le_su_dung
+deactivate DB
+
+DAO --> UI : 7. Map<String, Object> ket qua
+deactivate DAO
+
+UI -> UI : 8. Dien du lieu vao bang:\nChi So | Gia Tri\n- Tong So Dau Sach\n- Tong So Luong Sach\n- Sach Dang Muon\n- Sach Con Lai Trong Kho\n- Ty Le Su Dung (%)
+
+UI --> NV : 9. Hien thi bang tinh trang kho
+
+NV -> UI : 10. Nhan nut "Xem Bieu Do"
+
+UI -> CH : 11. createPieChart(dataset,\n"Tinh Trang Kho Sach")
+activate CH
+CH --> UI : 12. Tra ve ChartPanel\n(bieu do tron: Dang Muon vs Con Lai)
+deactivate CH
+
+UI --> NV : 13. Hien thi bieu do tron
+
+NV -> UI : 14. Nhan nut "Xem Bang"
+UI --> NV : 15. Quay lai hien thi bang
+
+deactivate UI
+
+note over UI, DB
+  Bieu do tron 2 phan: "Dang Muon" va "Con Lai Trong Kho"
+  Ty le su dung = (so_dang_muon / tong_so_luong) x 100%
+end note
+
+@enduml

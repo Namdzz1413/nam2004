@@ -1,0 +1,82 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam componentStyle rectangle
+skinparam component {
+  BackgroundColor White
+  BorderColor Black
+  BorderThickness 1.5
+  FontStyle Bold
+}
+skinparam package {
+  BackgroundColor White
+  BorderColor Black
+  BorderThickness 1.5
+  FontStyle Bold
+  FontSize 13
+}
+skinparam ArrowColor Black
+skinparam ArrowThickness 1.2
+
+top to bottom direction
+
+' ===== VIEW =====
+package "View (Swing UI)" as VIEW {
+  [GiaoDienDangNhap]
+  [GiaoDienChinh]
+  [PanelQuanLySach]
+  [PanelQuanLyDocGia]
+  [PanelQuanLyMuonTra]
+  [PanelThongKe]
+  [PanelQuanLyTheLoai]
+  [PanelNguoiDung]
+}
+
+' ===== DAO =====
+package "DAO (Data Access)" as DAO {
+  [NguoiDungDAO]
+  [SachDAO]
+  [DocGiaDAO]
+  [PhieuMuonDAO]
+  [TheLoaiDAO]
+}
+
+' ===== MODEL =====
+package "Model (Entity)" as MODEL {
+  [NguoiDung]
+  [Sach]
+  [DocGia]
+  [PhieuMuon]
+  [ChiTietPhieuMuon]
+  [TheLoai]
+}
+
+' ===== UTIL =====
+package "Util" as UTIL {
+  [TrinhBaoMat\n(SHA-256)] as UBM
+  [TrinhKetNoi\n(JDBC)]   as UKN
+}
+
+' ===== DATABASE =====
+database "SQL Server\nDuAn_QuanLyThuVien" as DB
+
+' ===== INTERFACES =====
+interface "IJDBC"     as I_JDBC
+interface "IHashPass" as I_Hash
+
+' ===== ARROWS (package level only) =====
+VIEW  ..> DAO   : use
+VIEW  ..> I_Hash
+DAO   ..> MODEL : use
+DAO   ..> I_JDBC
+DAO   ..> I_Hash
+
+UBM  -  I_Hash
+UKN  -  I_JDBC
+UKN ..> DB : JDBC
+
+@enduml

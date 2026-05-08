@@ -1,0 +1,28 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor white
+skinparam ActivityDiamondBackgroundColor white
+
+|NGƯỜI DÙNG|
+start
+:Nhập từ khóa tìm kiếm\n(tên sách, tác giả...);
+:Bấm nút "Tìm Kiếm";
+
+|HỆ THỐNG|
+:Tiếp nhận từ khóa;
+:Truy vấn CSDL;
+
+if (Có kết quả?) then (đúng)
+  :Cập nhật danh sách\nsách lên bảng;
+else (sai)
+  :Hiển thị thông báo\n"Không tìm thấy kết quả";
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,62 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Sua Doc Gia
+
+actor "Nhan vien" as NV
+participant "PanelQuanLyDocGia" as UI
+participant "DocGiaDAO" as DAO
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon doc gia can sua tren bang
+
+NV -> UI : 2. Nhan nut "Sua"
+activate UI
+
+UI -> UI : 3. Dien san thong tin doc gia hien tai\nvao form (ho ten, ngay sinh, dien thoai, email)
+
+NV -> UI : 4. Chinh sua cac truong thong tin
+
+NV -> UI : 5. Nhan nut "Luu"
+
+UI -> UI : 6. Kiem tra ho ten\n(khong duoc de trong)
+
+UI -> DAO : 7. sua(docGia)
+activate DAO
+
+DAO -> DB : 8. Cap nhat thong tin doc gia trong CSDL
+activate DB
+
+DB --> DAO : 9. Cap nhat thanh cong
+deactivate DB
+
+DAO --> UI : 10. Hoan tat
+deactivate DAO
+
+UI -> UI : 11. Lam moi danh sach doc gia tren bang
+
+UI --> NV : 12. Hien thi: "Cap nhat doc gia thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: Chua chon doc gia -> "Vui long chon mot doc gia de sua"
+  - Buoc 6: De trong ho ten -> "Ho ten khong duoc de trong"
+  - Buoc 5: Nhan "Huy" -> khong luu, giu nguyen du lieu cu
+end note
+
+@enduml

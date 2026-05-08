@@ -1,0 +1,73 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Xem Xep Hang Sach
+
+actor "Nhan vien" as NV
+participant "PanelThongKe" as UI
+participant "SachDAO" as DAO
+participant "ChartHelper" as CH
+database "SQL Server" as DB
+
+NV -> UI : 1. Chon menu "Thong Ke & Bao Cao"
+activate UI
+
+UI -> UI : 2. Hien thi 5 nut bao cao:\nXep Hang Sach, Xep Hang Doc Gia,\nSach Qua Han, The Loai, Kho Sach
+
+NV -> UI : 3. Nhan nut "Xep Hang Sach"
+
+UI -> DAO : 4. thongKeTatCaSachTheoLuotMuon()
+activate DAO
+
+DAO -> DB : 5. Truy van tat ca sach\nxep theo luot muon giam dan
+activate DB
+
+DB --> DAO : 6. Tra ve danh sach sach\n(tieu_de, tac_gia, so_luot_muon)
+deactivate DB
+
+DAO --> UI : 7. List<Map> ket qua
+deactivate DAO
+
+UI -> UI : 8. Dien du lieu vao bang:\nHang | Ten Sach | Tac Gia | Luot Muon\n(to vang/bac/dong cho hang 1-2-3)
+
+UI --> NV : 9. Hien thi bang xep hang sach
+
+NV -> UI : 10. Nhan nut "Xem Bieu Do"
+
+UI -> CH : 11. createBarChart(dataset,\n"Xep Hang Sach Theo Luot Muon")
+activate CH
+CH --> UI : 12. Tra ve ChartPanel (bieu do cot)
+deactivate CH
+
+UI --> NV : 13. Hien thi bieu do cot
+
+NV -> UI : 14. Nhan nut "Xem Bang"
+
+UI --> NV : 15. Quay lai hien thi bang du lieu
+
+deactivate UI
+
+note over UI, DB
+  He thong ho tro 5 loai bao cao:
+  1. Xep Hang Sach (bieu do cot)
+  2. Xep Hang Doc Gia (bieu do cot)
+  3. Sach Qua Han (bieu do tron)
+  4. Thong Ke Theo The Loai (bieu do tron)
+  5. Tinh Trang Kho Sach (bieu do tron)
+  - Moi bao cao co 2 che do: Xem Bang / Xem Bieu Do
+end note
+
+@enduml

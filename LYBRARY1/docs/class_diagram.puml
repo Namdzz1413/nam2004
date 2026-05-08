@@ -1,0 +1,108 @@
+@startuml
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+skinparam classHeaderBackgroundColor White
+skinparam ArrowColor Black
+
+class NguoiDung {
+  + userId : int
+  + tenNguoiDung : String
+  + matKhau : String
+  + vaiTro : String
+  ..
+  + checkLogin() : NguoiDung
+  + doiMatKhau() : void
+}
+
+class TheLoai {
+  + theLoaiId : int
+  + tenTheLoai : String
+  ..
+  + getAll() : List
+  + them() : void
+  + sua() : void
+  + xoa() : void
+}
+
+class Sach {
+  + sachId : int
+  + tieuDe : String
+  + tacGia : String
+  + nhaXuatBan : String
+  + namXuatBan : int
+  + soLuong : int
+  + theLoaiId : int
+  + ngayNhap : Date
+  ..
+  + getAll() : List
+  + timKiem() : List
+  + timSachTrungLap() : Sach
+  + them() : void
+  + sua() : void
+  + xoa() : void
+  + themLichSuNhap() : void
+  + getAllLichSuNhap() : List
+}
+
+class DocGia {
+  + docGiaId : int
+  + hoTen : String
+  + ngaySinh : Date
+  + dienThoai : String
+  + email : String
+  ..
+  + getAll() : List
+  + them() : void
+  + sua() : void
+  + xoa() : void
+  + timKiem() : List
+}
+
+class PhieuMuon {
+  + phieuMuonId : int
+  + docGiaId : int
+  + ngayMuon : Date
+  + ngayHenTra : Date
+  + ngayTraThucTe : Date
+  + trangThai : String
+  + tienPhat : int
+  ..
+  + getTrangThaiHienThi() : String
+  + themPhieuMuon() : void
+  + traSach() : void
+  + getAllDangMuon() : List
+  + thongKeSachQuaHan() : List
+}
+
+class ChiTietPhieuMuon {
+  + chiTietId : int
+  + phieuMuonId : int
+  + sachId : int
+  + soLuongMuon : int
+  ..
+  + getByPhieuMuonId() : List
+}
+
+class LichSuNhapSach {
+  + lichSuId : int
+  + sachId : int
+  + thoiGianNhap : Date
+  + soLuongNhap : int
+}
+
+TheLoai "1" o-- "1..*" Sach
+Sach "1" o-- "0..*" LichSuNhapSach
+Sach "1" o-- "0..*" ChiTietPhieuMuon
+DocGia "1" o-- "0..*" PhieuMuon
+PhieuMuon "1" *-- "1..*" ChiTietPhieuMuon
+
+@enduml

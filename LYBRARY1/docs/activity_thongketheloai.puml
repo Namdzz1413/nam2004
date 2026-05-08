@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor white
+skinparam ActivityDiamondBackgroundColor white
+
+|NGƯỜI DÙNG|
+start
+:Chọn menu\n"Thống Kê & Báo Cáo";
+:Bấm nút\n"Thống Kê Theo Thể Loại";
+
+|HỆ THỐNG|
+:Truy vấn dữ liệu lượt mượn\ntheo từng thể loại;
+:Hiển thị dữ liệu\nlên bảng kết quả;
+
+|NGƯỜI DÙNG|
+if (Muốn xem biểu đồ?) then (đúng)
+  :Bấm nút "Xem Biểu Đồ";
+  |HỆ THỐNG|
+  :Hiển thị kết quả bằng\nbiểu đồ tròn (Pie Chart);
+else (sai)
+endif
+
+|NGƯỜI DÙNG|
+stop
+@enduml

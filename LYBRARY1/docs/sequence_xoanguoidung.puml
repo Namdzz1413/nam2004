@@ -1,0 +1,61 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceArrowThickness 1
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceActorBorderColor black
+skinparam sequenceActorBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam noteBorderColor black
+skinparam noteBackgroundColor white
+
+title Sequence Diagram - Xoa Nguoi Dung
+
+actor "Admin" as AD
+participant "PanelQuanLyNguoiDung" as UI
+participant "NguoiDungDAO" as DAO
+database "SQL Server" as DB
+
+AD -> UI : 1. Chon tai khoan can xoa tren bang
+
+AD -> UI : 2. Nhan nut "Xoa"
+activate UI
+
+UI -> UI : 3. Kiem tra tai khoan duoc chon\nkhong phai tai khoan dang dang nhap
+
+UI --> AD : 4. Hien thi hop thoai xac nhan:\n"Ban co chac chan muon xoa tai khoan nay?"
+
+AD -> UI : 5. Chon "Yes" (xac nhan xoa)
+
+UI -> DAO : 6. xoa(userId)
+activate DAO
+
+DAO -> DB : 7. Xoa tai khoan khoi CSDL
+activate DB
+
+DB --> DAO : 8. Xoa thanh cong
+deactivate DB
+
+DAO --> UI : 9. Hoan tat
+deactivate DAO
+
+UI -> UI : 10. Lam moi danh sach nguoi dung tren bang
+
+UI --> AD : 11. Hien thi: "Xoa nguoi dung thanh cong!"
+
+deactivate UI
+
+note over UI, DB
+  Luong phu:
+  - Buoc 1: Chua chon tai khoan -> "Vui long chon mot tai khoan de xoa"
+  - Buoc 3: Chon chinh tai khoan dang dang nhap\n    -> "Khong the xoa tai khoan dang dang nhap"
+  - Buoc 5: Chon "No" -> huy, khong thay doi gi
+  - Chi Admin moi co quyen truy cap chuc nang nay
+end note
+
+@enduml
